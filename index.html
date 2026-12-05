@@ -1186,7 +1186,7 @@ footer {
 
 /* ─── Section principale ─── */
 #hero{min-height:calc(100vh - 120px);grid-template-rows:1fr auto auto}
-.hero-content{padding-top:8.2rem;padding-bottom:2.2rem;max-width:780px}
+.hero-content{padding-top:4.5rem;padding-bottom:2.2rem;max-width:780px}
 .hero-tag{opacity:1;animation:none;margin-bottom:1.5rem}
 .hero-h1{opacity:1;animation:none;font-size:clamp(2.5rem,4.6vw,4.3rem);line-height:1.05;letter-spacing:.002em;margin-bottom:1.3rem}
 .hero-rule{width:72px;height:1px;background:linear-gradient(90deg,var(--or),rgba(184,144,58,0));margin-bottom:1.4rem}
@@ -1259,6 +1259,8 @@ footer {
 .offre-ref{font-size:.82rem;color:var(--txt-m);margin:-.4rem 0 1.4rem}
 /* ─── Nos appartements ─── */
 .apts-sec{padding:3rem 0 6rem}
+.apts-top{position:relative;z-index:2;background:var(--noir);padding:8.6rem 0 4.5rem;border-bottom:1px solid var(--bord)}
+.apts-top .sec-head{margin-bottom:2.4rem}
 .apts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}
 .apt{display:flex;flex-direction:column;border:1px solid var(--bord);background:var(--s1);transition:border-color .35s}
 .apt:hover{border-color:var(--bord-2)}
@@ -1276,11 +1278,12 @@ footer {
 .apt-ctas{display:flex;gap:.7rem;flex-wrap:wrap}
 .apt-ctas .btn-or,.apt-ctas .btn-outline{padding:.85rem 1.2rem;font-size:.62rem}
 @media (max-width:860px){.apts{grid-template-columns:1fr}}
-@media (max-width:640px){.apt-body{padding:1.5rem 1.3rem 1.6rem}.apt-ctas{width:100%}.apt-ctas a{flex:1;justify-content:center}}
+@media (max-width:1024px){.apts-top{padding:7.4rem 0 3.5rem}}
+@media (max-width:640px){.apts-top{padding:6.6rem 0 3rem}.apt-body{padding:1.5rem 1.3rem 1.6rem}.apt-ctas{width:100%;flex-direction:column}.apt-ctas a{width:100%;justify-content:center}}
 
 /* ─── Tablettes et mobiles ─── */
 @media (max-width:1024px){
-  .hero-content{padding-top:7.6rem}
+  .hero-content{padding-top:3.5rem}
   #hero{min-height:auto}
   .hero-promise{grid-template-columns:1fr 1fr}
   .offre-vr,.offre-vl{grid-template-columns:1fr;min-height:auto}
@@ -1295,7 +1298,7 @@ footer {
   .entry-paths{grid-template-columns:1fr}
 }
 @media (max-width:640px){
-  .hero-content{padding-top:6.9rem}
+  .hero-content{padding-top:3rem}
   .hero-promise{grid-template-columns:1fr}
   .hero-btns .btn-or,.hero-btns .btn-outline{width:100%;justify-content:center}
   .offre-body{padding:2rem 1.4rem !important}
@@ -1307,6 +1310,19 @@ footer {
 @media (max-width:860px){.top-bar-item:nth-child(n+2){display:none}}
 @media (prefers-reduced-motion:reduce){
   .ap-js .hero-content .ap-up,.ap-js .hero-promise .ap-up{transition-delay:0s}
+}
+
+/* ─── Photos des offres : pleine hauteur, cadrage net ─── */
+.offre .offre-media--photo{padding:0;align-items:stretch;justify-content:stretch;overflow:hidden}
+.offre .offre-media--photo .media-frame{width:100%;height:100%;margin:0;position:relative;display:flex}
+.offre .offre-media--photo .media-box{flex:1;position:relative}
+.offre .offre-media--photo .media-photo{position:absolute;inset:0;aspect-ratio:auto;height:100%;box-shadow:none}
+.offre .offre-media--photo .media-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,5,4,.88) 0,rgba(6,5,4,0) 38%);pointer-events:none}
+.offre .offre-media--photo .media-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;margin:0;padding:0 1.8rem 1.5rem;color:var(--ivoire-2)}
+@media (max-width:1024px){
+  .offre .offre-media--photo{padding:0;order:-1}
+  .offre .offre-media--photo .media-frame{width:100%;height:auto}
+  .offre .offre-media--photo .media-box{aspect-ratio:3/2}
 }
 </style>
 </head>
@@ -1345,11 +1361,10 @@ footer {
     <span class="nav-logo-tag">Conciergerie · Pas une agence immobilière</span>
   </a>
   <ul class="nav-links">
+    <li><a href="#appartements">Nos appartements</a></li>
     <li><a href="#services">Nos offres</a></li>
-    <li><a href="appartements-alger.html">Nos appartements</a></li>
     <li><a href="#processus">Comment ça marche</a></li>
-    <li><a href="#preuves">Résultats</a></li>
-    <li><a href="#temoignages">Témoignages</a></li>
+    <li><a href="#faq">Questions fréquentes</a></li>
   </ul>
   <a href="https://wa.me/33769335116?text=Bonjour%2C%20je%20souhaite%20d%C3%A9marrer%20mon%20projet%20avec%20Alg%C3%A9rie%20Prestige." class="nav-cta" data-ap-btn target="_blank">Démarrer mon projet</a>
   <button type="button" class="nav-burger" id="navBurger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="apMenu"><span></span><span></span><span></span></button>
@@ -1358,15 +1373,56 @@ footer {
 <!-- MENU MOBILE -->
 <div class="ap-menu" id="apMenu" aria-hidden="true">
   <ul>
+    <li><a href="#appartements">Nos appartements</a></li>
     <li><a href="#services">Nos offres</a></li>
-    <li><a href="appartements-alger.html">Nos appartements</a></li>
     <li><a href="#processus">Comment ça marche</a></li>
-    <li><a href="#preuves">Résultats</a></li>
-    <li><a href="#temoignages">Témoignages</a></li>
     <li><a href="#faq">Questions fréquentes</a></li>
   </ul>
   <a href="https://wa.me/33769335116?text=Bonjour%2C%20je%20souhaite%20d%C3%A9marrer%20mon%20projet%20avec%20Alg%C3%A9rie%20Prestige." class="btn-or" data-ap-btn target="_blank" rel="noopener">Démarrer mon projet</a>
 </div>
+
+<!-- ═══════════ NOS APPARTEMENTS ═══════════ -->
+<section id="appartements" class="apts-sec apts-top" aria-label="Nos appartements">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Séjourner à Alger</div>
+      <h2 data-ap-title>Nos appartements<br><em>à El Hammamet.</em></h2>
+      <p>Deux F2 entièrement rénovés, gérés et préparés par Algérie Prestige, à l'ouest d'Alger, à proximité du littoral. Accueil et remise des clés en main propre.</p>
+    </div>
+    <div class="apts" data-ap-stagger>
+      <article class="apt" data-ap-up>
+        <a href="appartements-alger.html#dar-hadj-mohamed" class="apt-img"><img src="img/appartements/dhm_01.jpg" alt="Salon de l'appartement Dar Hadj Mohamed à El Hammamet" width="1200" height="800" loading="lazy" decoding="async"></a>
+        <div class="apt-body">
+          <div class="apt-kicker">Appartement F2 · 4 voyageurs</div>
+          <h3 class="apt-title">Dar Hadj Mohamed</h3>
+          <p class="apt-text">Lit king size, loggia vitrée, cuisine avec îlot, 3 Smart TV 4K.</p>
+          <div class="apt-foot">
+            <div class="apt-price"><span>À partir de</span><b>78 €</b><span>/ nuit</span></div>
+            <div class="apt-ctas">
+              <a href="appartements-alger.html#dar-hadj-mohamed" class="btn-outline" data-ap-btn>Découvrir</a>
+              <a href="https://www.airbnb.fr/rooms/1832176373261264525" class="btn-or" data-ap-btn target="_blank" rel="noopener">Réserver sur Airbnb</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="apt" data-ap-up>
+        <a href="appartements-alger.html#dar-zineb" class="apt-img"><img src="img/appartements/zin_01.jpg" alt="Cuisine de l'appartement Dar Zineb à El Hammamet" width="1200" height="800" loading="lazy" decoding="async"></a>
+        <div class="apt-body">
+          <div class="apt-kicker">Appartement F2 · 4 voyageurs</div>
+          <h3 class="apt-title">Dar Zineb</h3>
+          <p class="apt-text">Lit king size, balcon, douche à l'italienne, 3 Smart TV 4K.</p>
+          <div class="apt-foot">
+            <div class="apt-price"><span>À partir de</span><b>78 €</b><span>/ nuit</span></div>
+            <div class="apt-ctas">
+              <a href="appartements-alger.html#dar-zineb" class="btn-outline" data-ap-btn>Découvrir</a>
+              <a href="https://www.airbnb.fr/rooms/1832219543645357320" class="btn-or" data-ap-btn target="_blank" rel="noopener">Réserver sur Airbnb</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
 <!-- ═══════════ HERO ═══════════ -->
 <div id="stage">
@@ -1455,21 +1511,6 @@ footer {
       <p>Chaque offre est conçue pour répondre à un besoin précis. Tout commence par un appel de 20 minutes, sans engagement.</p>
     </div>
 
-    <div class="entry-paths" data-ap-stagger>
-      <a href="#offre-excellence" class="entry-path ep-flag" data-ap-up>
-        <span class="ep-tag">Offre phare</span>
-        <span class="ep-q">Je veux acheter un bien en Algérie</span>
-        <span class="ep-a">Offre Excellence, notre accompagnement premium et la référence de la conciergerie.</span>
-        <span class="ep-go">Découvrir <i class="arr"></i></span>
-      </a>
-      <a href="#offre-onetwothree" class="entry-path" data-ap-up>
-        <span class="ep-tag">Nouveauté</span>
-        <span class="ep-q">Je veux rentrer vivre en Algérie</span>
-        <span class="ep-a">ONE TWO THREE, un logement en location adapté à ton budget, sans acheter tout de suite.</span>
-        <span class="ep-go">Découvrir <i class="arr"></i></span>
-      </a>
-    </div>
-
     <div class="offres">
 
       <!-- ── OFFRE : EXCELLENCE (offre phare) ── -->
@@ -1538,7 +1579,7 @@ footer {
             </a>
           </div>
         </div>
-        <div class="offre-media"><figure class="media-frame"><div class="media-box"><div class="media-depth" data-ap-par="0.035"><i class="media-outline"></i></div><div class="media-photo"><img src="img/offres/excellence.jpg" alt="Chambre élégante avec lit capitonné et décoration soignée" width="1200" height="800" loading="lazy" decoding="async"></div></div><figcaption class="media-cap" data-ap-up><span>01</span>Visites déléguées filmées en 4K, compte rendu sous 24h</figcaption></figure></div>
+        <div class="offre-media offre-media--photo"><figure class="media-frame"><div class="media-box"><div class="media-photo"><img src="img/offres/excellence.jpg" alt="Chambre élégante avec lit capitonné et décoration soignée" width="1200" height="800" loading="lazy" decoding="async"></div></div><figcaption class="media-cap" data-ap-up><span>01</span>Visites déléguées filmées en 4K, compte rendu sous 24h</figcaption></figure></div>
       </div>
 
       <!-- ── OFFRE 2 : GESTION ── -->
@@ -1607,7 +1648,7 @@ footer {
             </a>
           </div>
         </div>
-        <div class="offre-media"><figure class="media-frame"><div class="media-box"><div class="media-depth" data-ap-par="0.035"><i class="media-outline"></i></div><div class="media-photo"><img src="img/offres/gestion.jpg" alt="Salle d'eau moderne d'un appartement géré par Algérie Prestige" width="1200" height="800" loading="lazy" decoding="async"></div></div><figcaption class="media-cap" data-ap-up><span>02</span>Annonces Airbnb et Booking, reversement mensuel</figcaption></figure></div>
+        <div class="offre-media offre-media--photo"><figure class="media-frame"><div class="media-box"><div class="media-photo"><img src="img/offres/gestion.jpg" alt="Salle d'eau moderne d'un appartement géré par Algérie Prestige" width="1200" height="800" loading="lazy" decoding="async"></div></div><figcaption class="media-cap" data-ap-up><span>02</span>Annonces Airbnb et Booking, reversement mensuel</figcaption></figure></div>
       </div>
 
       <!-- ── OFFRE : CHAUFFEUR PRIVÉ MAYBACH ── -->
@@ -1753,168 +1794,7 @@ footer {
             </div>
           </div>
         </div>
-        <div class="offre-media"><figure class="media-frame"><div class="media-box"><div class="media-depth" data-ap-par="0.035"><i class="media-outline"></i></div><div class="media-photo"><img src="img/offres/onetwothree.jpg" alt="Salon, cuisine et coin repas d'un appartement lumineux à Alger" width="1200" height="800" loading="lazy" decoding="async"></div></div><figcaption class="media-cap" data-ap-up><span>04</span>Un logement adapté à ton budget, à Alger et sa périphérie</figcaption></figure></div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════ NOS APPARTEMENTS ═══════════ -->
-<section id="appartements" class="sec apts-sec">
-  <div class="container">
-    <div class="sec-sep" data-ap-rule></div>
-    <div class="sec-head reveal">
-      <div class="eyebrow">Séjourner à Alger</div>
-      <h2 data-ap-title>Nos appartements<br><em>à El Hammamet.</em></h2>
-      <p>Deux F2 entièrement rénovés, gérés et préparés par Algérie Prestige, à l'ouest d'Alger, à proximité du littoral. Accueil et remise des clés en main propre.</p>
-    </div>
-    <div class="apts" data-ap-stagger>
-      <article class="apt" data-ap-up>
-        <a href="appartements-alger.html#dar-hadj-mohamed" class="apt-img"><img src="img/appartements/dhm_01.jpg" alt="Salon de l'appartement Dar Hadj Mohamed à El Hammamet" width="1200" height="800" loading="lazy" decoding="async"></a>
-        <div class="apt-body">
-          <div class="apt-kicker">Appartement F2 · 4 voyageurs</div>
-          <h3 class="apt-title">Dar Hadj Mohamed</h3>
-          <p class="apt-text">Lit king size, loggia vitrée, cuisine avec îlot, 3 Smart TV 4K.</p>
-          <div class="apt-foot">
-            <div class="apt-price"><span>À partir de</span><b>78 €</b><span>/ nuit</span></div>
-            <div class="apt-ctas">
-              <a href="appartements-alger.html#dar-hadj-mohamed" class="btn-outline" data-ap-btn>Découvrir</a>
-              <a href="https://www.airbnb.fr/rooms/1832176373261264525" class="btn-or" data-ap-btn target="_blank" rel="noopener">Réserver sur Airbnb</a>
-            </div>
-          </div>
-        </div>
-      </article>
-      <article class="apt" data-ap-up>
-        <a href="appartements-alger.html#dar-zineb" class="apt-img"><img src="img/appartements/zin_01.jpg" alt="Cuisine de l'appartement Dar Zineb à El Hammamet" width="1200" height="800" loading="lazy" decoding="async"></a>
-        <div class="apt-body">
-          <div class="apt-kicker">Appartement F2 · 4 voyageurs</div>
-          <h3 class="apt-title">Dar Zineb</h3>
-          <p class="apt-text">Lit king size, balcon, douche à l'italienne, 3 Smart TV 4K.</p>
-          <div class="apt-foot">
-            <div class="apt-price"><span>À partir de</span><b>78 €</b><span>/ nuit</span></div>
-            <div class="apt-ctas">
-              <a href="appartements-alger.html#dar-zineb" class="btn-outline" data-ap-btn>Découvrir</a>
-              <a href="https://www.airbnb.fr/rooms/1832219543645357320" class="btn-or" data-ap-btn target="_blank" rel="noopener">Réserver sur Airbnb</a>
-            </div>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════ PREUVES ═══════════ -->
-<section id="preuves" class="sec" style="background:var(--noir-2);border-bottom:1px solid var(--bord);padding:2rem 0 5rem;">
-  <div class="container">
-    <div class="sec-sep" data-ap-rule></div>
-
-    <div style="text-align:center;margin-bottom:2rem;" class="reveal">
-      <div class="eyebrow" style="justify-content:center;margin-bottom:.75rem;">Chiffres réels · Depuis août 2025</div>
-      <h2 data-ap-title>Des résultats mesurés.<br><em>Rien n'est inventé.</em></h2>
-    </div>
-
-    <div class="preuves-cols">
-
-      <div class="donut-card reveal">
-        <div class="chart-title">Répartition des prestations</div>
-        <div class="chart-sub">Tous services · Depuis août 2025</div>
-        <div class="donut-wrap">
-          <svg width="120" height="120" viewBox="0 0 120 120" style="flex-shrink:0">
-            <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="15"/>
-            <circle cx="60" cy="60" r="46" fill="none" stroke="#B8903A" stroke-width="15"
-              stroke-dasharray="200 89" stroke-dashoffset="289"
-              transform="rotate(-90 60 60)" class="darc" style="transition:stroke-dashoffset 2s ease"/>
-            <circle cx="60" cy="60" r="46" fill="none" stroke="#6E5420" stroke-width="15"
-              stroke-dasharray="89 200" stroke-dashoffset="89"
-              transform="rotate(-90 60 60)" class="darc" style="transition:stroke-dashoffset 2s ease .25s"/>
-            <text x="60" y="53" text-anchor="middle" fill="#CCA452"
-              font-family="Cormorant Garamond,serif" font-size="14" font-weight="300">147</text>
-            <text x="60" y="64" text-anchor="middle" fill="#8A8278"
-              font-family="DM Sans,sans-serif" font-size="6.5" letter-spacing="1">DOSSIERS</text>
-            <text x="60" y="74" text-anchor="middle" fill="#5C5650"
-              font-family="DM Sans,sans-serif" font-size="6" letter-spacing="1">TRAITÉS</text>
-          </svg>
-          <div class="donut-legend">
-            <div class="legend-row">
-              <span class="legend-dot" style="background:#B8903A"></span>
-              <span>Offre Excellence</span>
-              <span class="legend-pct" style="display:flex;flex-direction:column;align-items:flex-end;gap:1px">
-                <span style="color:var(--or)">147 dossiers</span>
-                <span style="font-size:.56rem;color:var(--txt-d)">Accompagnements immobiliers</span>
-              </span>
-            </div>
-            <div class="legend-row">
-              <span class="legend-dot" style="background:#6E5420"></span>
-              <span>Gestion Immobilière</span>
-              <span class="legend-pct" style="display:flex;flex-direction:column;align-items:flex-end;gap:1px">
-                <span style="color:var(--or)">12 biens</span>
-                <span style="font-size:.56rem;color:var(--txt-d)">Sous gestion active</span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="growth-card reveal">
-        <div class="chart-title">Croissance du portefeuille clients</div>
-        <div class="chart-sub">Dossiers cumulés · Août 2025 à novembre 2026</div>
-        <svg class="growth-svg" viewBox="0 0 800 140" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="gGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#B8903A" stop-opacity=".22"/>
-              <stop offset="100%" stop-color="#B8903A" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <line x1="0" y1="115" x2="800" y2="115" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-          <line x1="0" y1="83"  x2="800" y2="83"  stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-          <line x1="0" y1="50"  x2="800" y2="50"  stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-          <line x1="0" y1="20"  x2="800" y2="20"  stroke="rgba(255,255,255,.04)" stroke-width="1"/>
-          <text x="6" y="119" fill="#5C5650" font-size="9" font-family="DM Sans">0</text>
-          <text x="6" y="87"  fill="#5C5650" font-size="9" font-family="DM Sans">40</text>
-          <text x="6" y="54"  fill="#5C5650" font-size="9" font-family="DM Sans">85</text>
-          <text x="6" y="24"  fill="#5C5650" font-size="9" font-family="DM Sans">140</text>
-          <path d="M38,113 C100,108 140,92 185,83 C240,72 285,58 333,50 C390,40 430,25 480,20 C560,18 680,17 775,16 L775,115 L38,115 Z"
-            fill="url(#gGrad)" id="gFill" style="opacity:0;transition:opacity 1s ease .4s"/>
-          <path id="gLine"
-            d="M38,113 C100,108 140,92 185,83 C240,72 285,58 333,50 C390,40 430,25 480,20 C560,18 680,17 775,16"
-            fill="none" stroke="#B8903A" stroke-width="2.5" stroke-linecap="round"
-            stroke-dasharray="1000" stroke-dashoffset="1000"
-            style="transition:stroke-dashoffset 2.5s cubic-bezier(.4,0,.2,1)"/>
-          <circle cx="185" cy="83" r="4" fill="#B8903A" class="gdot" style="opacity:0;transition:opacity .3s ease 1.4s"/>
-          <circle cx="333" cy="50" r="4" fill="#B8903A" class="gdot" style="opacity:0;transition:opacity .3s ease 1.8s"/>
-          <circle cx="480" cy="20" r="4" fill="#B8903A" class="gdot" style="opacity:0;transition:opacity .3s ease 2.1s"/>
-          <circle cx="775" cy="16" r="5" fill="#B8903A" class="gdot" style="opacity:0;transition:opacity .3s ease 2.4s"/>
-          <text x="775" y="9" fill="#CCA452" font-size="9" font-family="DM Sans" text-anchor="end">147</text>
-          <text x="38"  y="132" fill="#5C5650" font-size="8" font-family="DM Sans" text-anchor="middle">Août 25</text>
-          <text x="185" y="132" fill="#5C5650" font-size="8" font-family="DM Sans" text-anchor="middle">Nov 25</text>
-          <text x="333" y="132" fill="#5C5650" font-size="8" font-family="DM Sans" text-anchor="middle">Fév 26</text>
-          <text x="480" y="132" fill="#5C5650" font-size="8" font-family="DM Sans" text-anchor="middle">Mai 26</text>
-          <text x="775" y="132" fill="#5C5650" font-size="8" font-family="DM Sans" text-anchor="middle">Nov 26</text>
-        </svg>
-      </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bord)" class="reveal">
-        <div class="visites-card">
-          <div class="visites-num"><span class="counter" data-target="350">0</span><sup style="font-size:1.3rem">+</sup></div>
-          <div class="visites-label">Visites réalisées à distance</div>
-          <div class="visites-desc">En moyenne 2 à 3 visites déléguées par dossier. Rapport vidéo 4K transmis sous 24h.</div>
-        </div>
-        <div class="pays-card">
-          <div class="pays-title">Nos clients depuis</div>
-          <div class="pays-grid">
-            <span class="pays-badge">🇫🇷 France</span>
-            <span class="pays-badge">🇨🇦 Canada</span>
-            <span class="pays-badge">🇧🇪 Belgique</span>
-            <span class="pays-badge">🇨🇭 Suisse</span>
-            <span class="pays-badge">🇶🇦 Qatar</span>
-            <span class="pays-badge">🇬🇧 Angleterre</span>
-            <span class="pays-badge">🇦🇪 Émirats</span>
-            <span class="pays-badge">🇸🇦 Arabie saoudite</span>
-            <span class="pays-badge">🇹🇷 Turquie</span>
-            <span class="pays-badge">🇪🇸 Espagne</span>
-          </div>
-        </div>
+        <div class="offre-media offre-media--photo"><figure class="media-frame"><div class="media-box"><div class="media-photo"><img src="img/offres/onetwothree.jpg" alt="Salon, cuisine et coin repas d'un appartement lumineux à Alger" width="1200" height="800" loading="lazy" decoding="async"></div></div><figcaption class="media-cap" data-ap-up><span>04</span>Un logement adapté à ton budget, à Alger et sa périphérie</figcaption></figure></div>
       </div>
 
     </div>
@@ -2053,143 +1933,6 @@ footer {
   </div>
 </section>
 
-<!-- ═══════════ TÉMOIGNAGES ═══════════ -->
-<!-- ═══════════ COMPARAISON ═══════════ -->
-<section id="comparaison" class="sec">
-  <div class="container">
-    <div class="sec-sep" data-ap-rule></div>
-    <div class="comp-layout">
-      <div>
-        <div class="sec-head reveal">
-          <div class="eyebrow">Algérie Prestige vs agence classique</div>
-          <h2 data-ap-title>Ce que vous ne trouverez<br><em>pas ailleurs.</em></h2>
-        </div>
-        <table class="comp-table reveal">
-          <thead>
-            <tr>
-              <th>Critère</th>
-              <th class="ap-col">Algérie Prestige</th>
-              <th>Agence classique</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Contrat signé avant toute action</td>
-              <td class="ap yes">Systématique</td>
-              <td class="no">Rarement</td>
-            </tr>
-            <tr>
-              <td>Vérification livret foncier original</td>
-              <td class="ap yes">En personne</td>
-              <td class="no">Parfois</td>
-            </tr>
-            <tr>
-              <td>Notaire indépendant du vendeur</td>
-              <td class="ap yes">Toujours</td>
-              <td class="no">Notaire du vendeur</td>
-            </tr>
-            <tr>
-              <td>Vidéos 4K des visites</td>
-              <td class="ap yes">Inclus sous 24h</td>
-              <td class="no">Non</td>
-            </tr>
-            <tr>
-              <td>Rapport hebdomadaire écrit</td>
-              <td class="ap yes">Inclus</td>
-              <td class="no">Non</td>
-            </tr>
-            <tr>
-              <td>Compte rendu WhatsApp en temps réel</td>
-              <td class="ap yes">Inclus</td>
-              <td class="no">Non</td>
-            </tr>
-            <tr>
-              <td>Bilan de litiges depuis le lancement</td>
-              <td class="ap yes">0 litige</td>
-              <td>Non communiqué</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="comp-right reveal">
-        <p class="comp-statement">
-          Nous ne représentons pas le vendeur, ni l'agence.<br>
-          Nous représentons <em>uniquement vos intérêts.</em>
-        </p>
-        <div class="trust-list">
-          <div class="trust-item">
-            <div class="trust-check">✓</div>
-            Contrat envoyé par email avant toute action
-          </div>
-          <div class="trust-item">
-            <div class="trust-check">✓</div>
-            Paiement par virement bancaire sécurisé
-          </div>
-          <div class="trust-item">
-            <div class="trust-check">✓</div>
-            Aucun litige depuis notre lancement en août 2025
-          </div>
-          <div class="trust-item">
-            <div class="trust-check">✓</div>
-            147 familles accompagnées depuis août 2025
-          </div>
-          <div class="trust-item">
-            <div class="trust-check">✓</div>
-            Clients depuis 10 pays différents
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════ TÉMOIGNAGES ═══════════ -->
-<section id="temoignages" class="sec">
-  <div class="container">
-    <div class="sec-sep" data-ap-rule></div>
-    <div class="sec-head reveal">
-      <div class="eyebrow">Témoignages</div>
-      <h2 data-ap-title>Des familles.<br><em>Des projets réels.</em></h2>
-    </div>
-    <div class="t-grid reveal">
-      <div class="tcard">
-        <div class="tcard-stars">★★★★★</div>
-        <div class="tcard-text">"Nous vivons à l'étranger et n'aurions pas pu gérer cet achat seuls. Chaque visite était filmée, chaque étape expliquée avant d'être validée. Nous avons signé en toute confiance."</div>
-        <div class="tcard-author">
-          <div class="tcard-av">E</div>
-          <div>
-            <div class="tcard-name">Famille accompagnée</div>
-            <div class="tcard-loc">Offre Excellence</div>
-          </div>
-        </div>
-      </div>
-      <div class="tcard">
-        <div class="tcard-stars">★★★★★</div>
-        <div class="tcard-text">"Mon bien est suivi sans que j'aie à intervenir. Je reçois un rapport chaque mois et les loyers arrivent régulièrement. C'est exactement la tranquillité que je cherchais."</div>
-        <div class="tcard-author">
-          <div class="tcard-av">G</div>
-          <div>
-            <div class="tcard-name">Client Algérie Prestige</div>
-            <div class="tcard-loc">Gestion Immobilière</div>
-          </div>
-        </div>
-      </div>
-      <div class="tcard">
-        <div class="tcard-stars">★★★★★</div>
-        <div class="tcard-text">"Le chauffeur nous attendait à l'aéroport, ponctuel et discret. Nous avons pu enchaîner nos rendez-vous sans nous soucier des trajets pendant tout le séjour."</div>
-        <div class="tcard-author">
-          <div class="tcard-av">C</div>
-          <div>
-            <div class="tcard-name">Client diaspora</div>
-            <div class="tcard-loc">Chauffeur Privé</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ═══════════ FAQ ═══════════ -->
 <section id="faq" class="sec">
   <div class="container">
@@ -2200,10 +1943,12 @@ footer {
     </div>
     <div class="faq-layout reveal">
       <div class="faq-cats" id="faqCats">
-        <button class="faq-cat-btn active" data-cat="services">Services &amp; déroulement</button>
-        <button class="faq-cat-btn" data-cat="tarifs">Tarifs &amp; conditions</button>
-        <button class="faq-cat-btn" data-cat="confiance">Confiance &amp; sécurité</button>
-        <button class="faq-cat-btn" data-cat="urgences">Assistance</button>
+        <button class="faq-cat-btn active" data-cat="appartements">Nos appartements</button>
+        <button class="faq-cat-btn" data-cat="excellence">Offre Excellence</button>
+        <button class="faq-cat-btn" data-cat="gestion">Gestion Immobilière</button>
+        <button class="faq-cat-btn" data-cat="chauffeur">Chauffeur Privé</button>
+        <button class="faq-cat-btn" data-cat="onetwothree">ONE TWO THREE</button>
+        <button class="faq-cat-btn" data-cat="confiance">Paiement &amp; confiance</button>
       </div>
       <div class="faq-list" id="faqList"></div>
     </div>
@@ -2262,14 +2007,14 @@ footer {
         <li><a href="#offre-gestion">Gestion Immobilière</a></li>
         <li><a href="#chauffeur-maybach">Chauffeur Privé</a></li>
         <li><a href="location-appartement-alger.html">ONE TWO THREE</a></li>
-        <li><a href="appartements-alger.html">Nos appartements</a></li>
+        <li><a href="#appartements">Nos appartements</a></li>
       </ul>
     </div>
     <div class="footer-col">
       <div class="footer-col-h">Informations</div>
       <ul>
         <li><a href="#processus">Notre processus</a></li>
-        <li><a href="#preuves">Résultats</a></li>
+        <li><a href="#faq">Questions fréquentes</a></li>
         <li><a href="cgv.html">CGV</a></li>
         <li><a href="cgv.html">Politique de confidentialité</a></li>
         <li><a href="cgv.html#mentions-legales">Mentions légales</a></li>
@@ -2366,28 +2111,47 @@ function toggleStep(el) {
 
 /* FAQ */
 const faqData = {
-  services: [
-    ["Comment se passe une première demande ?", "Un appel de qualification de 20 minutes, sans engagement, pour comprendre votre projet et vérifier qu'il est réaliste. Si tout convient, le contrat vous est envoyé dans la foulée. Pour l'offre ONE TWO THREE, vous présentez votre projet directement sur WhatsApp."],
-    ["Combien de temps pour avoir une réponse ?", "Nous répondons sous 2h, 7j/7, par WhatsApp ou email."],
-    ["Puis-je combiner plusieurs offres ?", "Oui. De nombreux clients cumulent l'Offre Excellence pour l'achat puis la Gestion Immobilière pour la mise en location du bien acquis."],
-    ["Travaillez-vous uniquement avec la diaspora ?", "Notre accompagnement est pensé pour les Algériens vivant à l'étranger, mais nous restons ouverts à toute personne ayant besoin d'un accompagnement sur place en Algérie."]
+  appartements: [
+    ["Comment réserver Dar Hadj Mohamed ou Dar Zineb ?", "Les deux appartements se réservent sur Airbnb, depuis la page de chaque logement. Le paiement est sécurisé par la plateforme. Vous envoyez une demande de réservation et nous la confirmons sous 24 heures."],
+    ["Quel est le tarif d'une nuit ?", "À partir de 78 € la nuit. Le tarif varie selon la saison et la durée du séjour : le prix exact s'affiche sur Airbnb dès que vous choisissez vos dates."],
+    ["Combien de personnes peuvent séjourner ?", "Jusqu'à quatre voyageurs par appartement : un lit king size dans la chambre et un grand canapé d'angle convertible en lit double dans le salon."],
+    ["Comment se passent l'arrivée et le départ ?", "Nous vous accueillons en personne pour la remise des clés. Il suffit de nous indiquer votre horaire d'arrivée et de nous prévenir environ une heure avant. Le départ se fait avant 12h."],
+    ["Quelle est la durée de séjour possible ?", "De 2 à 45 nuits. Pour un séjour plus long, écrivez-nous sur WhatsApp."],
+    ["Que comprend chaque appartement ?", "Wi-Fi, climatisation, trois Smart TV 4K, cuisine entièrement équipée avec lave-vaisselle et lave-linge, linge de lit et de toilette, peignoirs et sèche-cheveux."],
+    ["Où se trouvent les appartements ?", "À El Hammamet, à l'ouest d'Alger, à proximité du littoral : Aïn Benian à environ 15 minutes, le centre commercial Garden City de Chéraga à 30 minutes et l'aéroport à 40 minutes, selon la circulation. Ils sont au 2e étage d'un immeuble sans ascenseur."]
   ],
-  tarifs: [
-    ["Le paiement se fait-il en une seule fois ?", "Oui, le paiement intégral est exigé avant le démarrage de la prestation, une fois le contrat signé."],
-    ["Les frais de notaire sont-ils inclus dans vos honoraires ?", "Non. Les frais de notaire, taxes et droits d'enregistrement restent à la charge du client et varient selon le bien."],
-    ["Puis-je être remboursé si je change d'avis ?", "Non : conformément à nos CGV, aucun remboursement n'est possible une fois le contrat signé et le paiement effectué. C'est pourquoi l'appel de qualification initial, gratuit et sans engagement, est essentiel avant de vous décider."],
-    ["Le mandat a-t-il une durée limitée ?", "Le mandat de recherche de l'Offre Excellence est conclu pour 12 mois. L'offre ONE TWO THREE est conclue pour 3 mois."]
+  excellence: [
+    ["En quoi consiste l'Offre Excellence ?", "Un accompagnement complet pour acheter un bien en Algérie depuis l'étranger : recherche selon vos critères, triple vérification juridique, visites déléguées filmées en 4K, négociation et suivi notarial avec votre propre notaire."],
+    ["Quel est le tarif et la durée de l'accompagnement ?", "1 000 € par dossier. Le mandat de recherche est conclu pour 12 mois."],
+    ["Les frais de notaire sont-ils inclus ?", "Non. Les frais de notaire, taxes et droits d'enregistrement restent à votre charge et varient selon le bien."],
+    ["Qui choisit le notaire ?", "Vous. Nous travaillons avec votre propre notaire, indépendant de celui du vendeur, pour que vos intérêts soient défendus à chaque étape."],
+    ["Combien de temps faut-il pour acquérir un bien ?", "Le délai moyen d'acquisition se situe entre 60 et 90 jours, selon le bien, le vendeur et les délais administratifs."]
+  ],
+  gestion: [
+    ["Comment fonctionne la gestion de mon bien ?", "Nous mettons votre bien en location courte durée sur Airbnb et Booking : création des annonces, accueil des voyageurs, entretien, maintenance et suivi. Dar Hadj Mohamed et Dar Zineb sont deux exemples de biens que nous gérons."],
+    ["Quel est le tarif ?", "1 000 € d'onboarding unique, puis une commission de 20 % sur les revenus locatifs."],
+    ["Comment suis-je informé et payé ?", "Vous recevez chaque mois un rapport de performance et le reversement de vos revenus. Vous pouvez aussi suivre le calendrier de votre logement en temps réel."],
+    ["En combien de temps mon bien est-il en ligne ?", "Comptez 7 à 14 jours, le temps de préparer le logement, de réaliser les photos et de publier les annonces."],
+    ["Qu'est-ce qui reste à ma charge ?", "Les travaux de rénovation, l'achat de mobilier et les charges de copropriété."],
+    ["Et en cas d'urgence sur le bien ?", "Nous intervenons sur toute urgence (maintenance, voyageur, incident) sous 24 heures."]
+  ],
+  chauffeur: [
+    ["Quel véhicule est mis à disposition ?", "Une Mercedes-Benz Classe V Maybach, avec un chauffeur privé dédié."],
+    ["Pour quels déplacements ?", "Transferts aéroport, rendez-vous privés ou professionnels, visites familiales, événements. Le chauffeur est disponible pour quelques heures, une journée ou plusieurs jours, à Alger et, sur demande, en dehors d'Alger."],
+    ["Quel est le tarif ?", "Le tarif est établi sur devis, selon la durée, les horaires, le programme et les trajets souhaités. Écrivez-nous sur WhatsApp avec vos dates et votre programme."]
+  ],
+  onetwothree: [
+    ["À qui s'adresse ONE TWO THREE ?", "À toi qui veux rentrer vivre en Algérie sans acheter tout de suite : nous t'aidons à trouver un logement en location adapté à ton budget, à Alger et sa périphérie."],
+    ["Que comprend l'offre à 499 € ?", "Trois mois d'accompagnement : recherche selon ton budget et tes critères, visites organisées selon la pertinence des logements, vidéos pour choisir à distance et un interlocuteur sur place jusqu'au bail."],
+    ["Le loyer et la caution sont-ils inclus ?", "Non. Le loyer, la caution et les éventuels frais de tiers restent à ta charge."],
+    ["Le logement est-il garanti ?", "Nous mettons tout en œuvre pour trouver le bon logement, mais nous ne pouvons garantir ni la disponibilité des biens ni l'acceptation de ton dossier par le propriétaire."]
   ],
   confiance: [
-    ["Comment vérifiez-vous un bien avant de me le présenter ?", "Triple vérification juridique (livret foncier, situation du bien) avant toute visite, puis une visite déléguée filmée en 4K avec compte rendu sous 24h."],
-    ["Qui choisit le notaire ?", "Vous. Nous travaillons systématiquement avec votre propre notaire, indépendant de celui du vendeur, pour garantir que vos intérêts sont défendus."],
-    ["Que se passe-t-il si vous détectez un problème sur un bien ?", "Nous vous le signalons immédiatement, même si cela remet en cause la vente. Nous ne représentons que vos intérêts, jamais ceux du vendeur ou d'une agence."],
-    ["Avez-vous déjà eu des litiges ?", "Aucun litige à ce jour depuis notre lancement en août 2025."]
-  ],
-  urgences: [
-    ["Êtes-vous disponibles en dehors des horaires de bureau ?", "Oui, nous sommes disponibles 7j/7 avec une réponse garantie sous 2h."],
-    ["Comment vous contacter le plus rapidement ?", "WhatsApp reste le canal le plus rapide : +33 7 69 33 51 16."],
-    ["En cas d'urgence sur un bien en gestion locative ?", "Nous nous engageons à répondre à toute urgence (maintenance, voyageur, incident) sous 24h."]
+    ["Comment se passe une première demande ?", "Un appel de qualification de 20 minutes, sans engagement, pour comprendre votre projet. Si tout convient, le contrat vous est envoyé dans la foulée."],
+    ["Le paiement se fait-il en une seule fois ?", "Oui, par virement bancaire, avant le démarrage de la prestation. Les réservations des appartements se règlent directement sur Airbnb."],
+    ["Puis-je être remboursé si je change d'avis ?", "Conformément à nos CGV, les honoraires versés ne sont pas remboursables une fois le contrat signé et le paiement effectué. C'est tout l'intérêt de l'appel de qualification, gratuit et sans engagement."],
+    ["Avez-vous déjà eu des litiges ?", "Aucun litige depuis notre lancement en août 2025."],
+    ["Comment vous joindre rapidement ?", "WhatsApp reste le canal le plus rapide : +33 7 69 33 51 16. Nous répondons 7j/7."]
   ]
 };
 const faqListEl = document.getElementById('faqList');
@@ -2415,7 +2179,7 @@ document.querySelectorAll('.faq-cat-btn').forEach(btn => {
     renderFaq(btn.dataset.cat);
   });
 });
-if (faqListEl) renderFaq('services');
+if (faqListEl) renderFaq('appartements');
 </script>
 <script>
 /* MENU MOBILE */
