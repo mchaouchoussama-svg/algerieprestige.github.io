@@ -1312,17 +1312,18 @@ footer {
   .ap-js .hero-content .ap-up,.ap-js .hero-promise .ap-up{transition-delay:0s}
 }
 
-/* ─── Photos des offres : pleine hauteur, cadrage net ─── */
-.offre .offre-media--photo{padding:0;align-items:stretch;justify-content:stretch;overflow:hidden}
-.offre .offre-media--photo .media-frame{width:100%;height:100%;margin:0;position:relative;display:flex}
-.offre .offre-media--photo .media-box{flex:1;position:relative}
-.offre .offre-media--photo .media-photo{position:absolute;inset:0;aspect-ratio:auto;height:100%;box-shadow:none}
-.offre .offre-media--photo .media-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,5,4,.88) 0,rgba(6,5,4,0) 38%);pointer-events:none}
-.offre .offre-media--photo .media-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;margin:0;padding:0 1.8rem 1.5rem;color:var(--ivoire-2)}
+/* ─── Photos des offres : format horizontal, photo entière ─── */
+.offre-vr:has(.offre-media--photo){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.offre-vl:has(.offre-media--photo){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.offre .offre-media--photo{padding:3rem 2.6rem;align-items:center;justify-content:center}
+.offre .offre-media--photo .media-frame{width:100%;margin:0}
+.offre .offre-media--photo .media-box{position:relative}
+.offre .offre-media--photo .media-photo{position:relative;aspect-ratio:3/2;height:auto;box-shadow:0 30px 60px -30px rgba(0,0,0,.85);outline:1px solid var(--bord-2);outline-offset:8px}
+.offre .offre-media--photo .media-photo img{object-fit:cover}
+.offre .offre-media--photo .media-cap{margin-top:1.6rem}
 @media (max-width:1024px){
-  .offre .offre-media--photo{padding:0;order:-1}
-  .offre .offre-media--photo .media-frame{width:100%;height:auto}
-  .offre .offre-media--photo .media-box{aspect-ratio:3/2}
+  .offre-vr:has(.offre-media--photo),.offre-vl:has(.offre-media--photo){grid-template-columns:1fr}
+  .offre .offre-media--photo{padding:2rem 1.4rem .5rem;order:-1}
 }
 </style>
 </head>
